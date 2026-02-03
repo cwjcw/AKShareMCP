@@ -1,0 +1,29 @@
+services:
+  akshare-mcp:
+    build: .
+    image: akshare-mcp:latest
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    command: ["akshare-mcp-server", "--specs", "data/akshare_api_specs.json"]
+    stdin_open: true
+    tty: false
+
+  akshare-gateway:
+    build: .
+    image: akshare-mcp:latest
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8787:8787"
+    command: ["akshare-mcp-gateway", "--specs", "data/akshare_api_specs.json", "--host", "0.0.0.0", "--port", "8787"]
+
+  akshare-scraper:
+    build:
+      context: .
+      dockerfile: Dockerfile.scraper
+    image: akshare-mcp-scraper:latest
+    volumes:
+      - ./data:/app/data
+    command: ["akshare-mcp-scrape", "--output", "data/akshare_api_specs.json"]

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "akshare": {
+      "command": "akshare-mcp-server",
+      "args": ["--specs", "data/akshare_api_specs.json"]
+    }
+  }
+}
